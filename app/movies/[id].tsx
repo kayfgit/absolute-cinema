@@ -61,7 +61,7 @@ const MovieDetails = () => {
 
             <TouchableOpacity onPress={() => addFavorite(movie)} className='bg-[#fed030] px-6 py-2 rounded-xl'>
               <Text className='text-black font-bold text-xl'>
-                Add Favorite
+                Save Movie
               </Text>
             </TouchableOpacity>
           </View>
