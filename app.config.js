@@ -1,4 +1,6 @@
-{
+import 'dotenv/config'
+
+export default {
   "expo": {
     "name": "absolutecinema",
     "slug": "absolutecinema",
@@ -16,7 +18,11 @@
         "foregroundImage": "./assets/images/logo.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "package": "com.kayfexpo.absolutecinema",
+      "permissions": [
+        "INTERNET"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -37,6 +43,13 @@
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "apiKey": process.env.TMDB_API_KEY,
+      "router": {},
+      "eas": {
+        "projectId": "c3757a5f-2265-4c9e-afc2-904c1c68befa"
+      }
     }
   }
 }
