@@ -19,7 +19,7 @@ const Saved = () => {
       ) : (
         <>
           <View className='justify-between items-center flex-row px-4'>
-            <Text className="text-center text-2xl text-[#fed030] font-bold mt-5 mb-3">Saved Movies</Text>
+            <Text className="text-center text-2xl text-[#fed030] font-bold mt-3 mb-3">Saved Movies</Text>
             <TouchableOpacity onPress={() => setIsEditing(!isEditing)}>
               <Ionicons name={isEditing ? "checkmark-outline" : "pencil-outline"} size={30} color='#fed030' />
             </TouchableOpacity>
