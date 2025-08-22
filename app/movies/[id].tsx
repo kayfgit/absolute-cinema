@@ -3,9 +3,8 @@ import useFetch from '@/services/useFetch'
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import { View, Text, ScrollView, Image, TouchableOpacity } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
-//@ts-ignore
-import arrow from '../../assets/icons/arrow.png'
 import { useFavorites } from '@/stores/useFavorites'
+import Ionicons from '@expo/vector-icons/Ionicons'
 
 interface MovieInfoProps {
   label: string,
@@ -51,9 +50,7 @@ const MovieDetails = () => {
           </View>
           <View className=' flex-row justify-between w-full items-center'>
             <View className='flex-row text-center bg-[#fed030] items-center px-2 py-1 rounded-lg gap-x-1 mt-2'>
-              <Text className='size-6 '>
-                ⭐
-              </Text>
+              <Ionicons name='star' size={15} className='mb-0.5' color='black' />
               <Text className='text-zinc-800 font-bold text-sm'>
                 {Math.round(movie?.vote_average ?? 0)}/10
               </Text>
@@ -64,7 +61,7 @@ const MovieDetails = () => {
 
             <TouchableOpacity onPress={() => addFavorite(movie)} className='bg-[#fed030] px-6 py-2 rounded-xl'>
               <Text className='text-black font-bold text-xl'>
-                Save
+                Add Favorite
               </Text>
             </TouchableOpacity>
           </View>
@@ -75,7 +72,6 @@ const MovieDetails = () => {
 
           <View className='flex flex-row justify-between w-1/2'>
             <MovieInfo label='Budget' value={`$${movie?.budget / 1_000_000} million`} />
-            <MovieInfo label='Revenue' value={`$${Math.round(movie?.revenue) / 1_000_000}`} />
           </View>
 
           <MovieInfo label='Production Companies' value={movie?.production_companies.map((c) => c.name).join(' - ') || 'N/A'} />
@@ -85,7 +81,7 @@ const MovieDetails = () => {
       </ScrollView>
 
       <TouchableOpacity className='mx-5 bg-[#fed030] rounded-lg py-3.5 flex flex-row items-center justify-center z-50' onPress={() => router.push('/')}>
-        <Image source={arrow} className='size-5 mr-1 mt-0.5 rotate-180 mb-1' tintColor='#000' />
+        <Ionicons name='arrow-back-outline' color='black' className='mr-1' size={20} />
         <Text className='text-black font-semibold text-base'>Go back</Text>
       </TouchableOpacity>
 
